@@ -1,7 +1,6 @@
 ﻿using Hangfire;
 using StreamTier.API.Exceptions;
 using StreamTier.API.Dtos;
-using StreamTier.API.Models;
 using StreamTier.API.Services.EmailService;
 using StreamTier.API.Services.InvoiceService;
 using StreamTier.API.Services.SubscriptionService;
@@ -23,7 +22,7 @@ public class WebHookService : IWebHookService
     private readonly IBackgroundJobClient _backgroundJobClient;
     private readonly StripeSubscriptionService _stripeSubscriptionService;
     private readonly CustomerService _customerService;
-
+    
     public WebHookService(ISubscriptionService subscriptionService, IInvoiceService invoiceService,
         IUserService userService, IBackgroundJobClient backgroundJobClient,
         StripeSubscriptionService stripeSubscriptionService, CustomerService customerService)

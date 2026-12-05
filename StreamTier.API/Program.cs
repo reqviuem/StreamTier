@@ -8,6 +8,7 @@ using StreamTier.API.Data;
 using StreamTier.API.Data.Seed;
 using StreamTier.API.Models;
 using StreamTier.API.OpenApi;
+using StreamTier.API.Services.Caching;
 using StreamTier.API.Services.EmailService;
 using StreamTier.API.Services.InvoiceService;
 using StreamTier.API.Services.SubscriptionPlanService;
@@ -30,8 +31,18 @@ builder.Services.AddControllers();
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection")));
 
+
+builder.Services.AddStackExchangeRedisCache(option =>
+{
+    option.Configuration = builder.Configuration["Redis:DefaultConnection"];
+    option.InstanceName = "Plans_";
+
+});
+
 builder.Services.AddIdentity<User, IdentityRole>().AddEntityFrameworkStores<AppDbContext>()
     .AddDefaultTokenProviders();
+
+builder.Services.AddScoped<IRedisCacheService, CacheService>();
 
 builder.Services.AddScoped<IEmailService, SmtpEmailService>();
 
